@@ -468,6 +468,17 @@ section#about {
   flex-shrink: 0;
 }
 
+.about-card-logo-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--color-accent);
+  letter-spacing: -0.3px;
+  padding: 0;
+}
+
 .about-card-title {
   font-size: 1.1em;
   font-weight: 500;
@@ -813,7 +824,7 @@ section#projects {
 /* === Certifications Section === */
 section#certifications {
   height: auto;
-  padding: 2rem 0;
+  padding: 1.75rem 0;
   overflow: visible;
 }
 
@@ -823,12 +834,59 @@ section#certifications {
 
 #certifications h2 {
   color: var(--color-accent);
-  margin-bottom: 1.75rem;
+  margin-bottom: 1rem;
   text-align: center;
 }
 
-.certifications-preview,
-.certifications-expanded {
+.cert-filter-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-bottom: 1.5rem;
+}
+
+.cert-filter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(45, 58, 34, 0.35);
+  background: transparent;
+  color: var(--color-accent);
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+.cert-filter-btn:hover {
+  background: rgba(45, 58, 34, 0.1);
+  border-color: var(--color-accent);
+  transform: translateY(-1px);
+}
+
+.cert-filter-btn.is-active {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-white);
+}
+
+.filter-count {
+  font-size: 0.72rem;
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  background: rgba(45, 58, 34, 0.14);
+}
+
+.cert-filter-btn.is-active .filter-count {
+  background: rgba(255, 255, 255, 0.22);
+  color: var(--color-white);
+}
+
+.certifications-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
   gap: 1.5rem;
@@ -837,12 +895,8 @@ section#certifications {
   margin: 0 auto 1.25rem;
 }
 
-.certifications-expanded {
+.certification-card.is-hidden {
   display: none;
-}
-
-.certifications-expanded.show {
-  display: grid;
 }
 
 .certification-card {
@@ -1719,8 +1773,17 @@ main > section#quick-links {
     transform: scale(0.92);
   }
 
-  .certifications-preview,
-  .certifications-expanded {
+  .cert-filter-tabs {
+    gap: 0.45rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .cert-filter-btn {
+    padding: 0.38rem 0.8rem;
+    font-size: 0.78rem;
+  }
+
+  .certifications-grid {
     grid-template-columns: 1fr;
     gap: 1rem;
   }

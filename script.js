@@ -603,26 +603,80 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Certifications expand/collapse toggle
+  // Certifications filter tabs & preview toggle
+  const certGrid = document.getElementById('certifications-grid');
+  const certFilterBtns = Array.from(document.querySelectorAll('.cert-filter-btn'));
   const toggleCertsBtn = document.getElementById('toggle-certifications-btn');
-  const expandedSection = document.getElementById('certifications-expanded');
+  const showAllContainer = document.querySelector('#certifications .show-all-container');
 
-  if (toggleCertsBtn && expandedSection) {
-    const totalCerts = document.querySelectorAll('#certifications .certification-card').length;
+  if (certGrid && toggleCertsBtn) {
+    const certCards = Array.from(certGrid.querySelectorAll('.certification-card'));
     const btnText = toggleCertsBtn.querySelector('.btn-text');
     const btnIcon = toggleCertsBtn.querySelector('.btn-icon');
+    const PREVIEW_LIMIT = 3;
+    let activeFilter = 'tech';
+    let isExpanded = false;
 
-    toggleCertsBtn.addEventListener('click', () => {
-      const isExpanded = expandedSection.classList.toggle('show');
+    function matchesFilter(card, filter) {
+      if (filter === 'all') return true;
+      const categories = (card.dataset.categories || '').split(/\s+/).filter(Boolean);
+      return categories.includes(filter);
+    }
+
+    // Keep badge counts synced with the DOM
+    certFilterBtns.forEach((btn) => {
+      const filter = btn.dataset.filter || 'all';
+      const countEl = btn.querySelector('.filter-count');
+      if (countEl) {
+        countEl.textContent = String(certCards.filter((card) => matchesFilter(card, filter)).length);
+      }
+    });
+
+    function renderCertifications() {
+      const matchingCards = certCards.filter((card) => matchesFilter(card, activeFilter));
+
+      certCards.forEach((card) => {
+        const matchIndex = matchingCards.indexOf(card);
+        const shouldShow = matchIndex !== -1 && (isExpanded || matchIndex < PREVIEW_LIMIT);
+        card.classList.toggle('is-hidden', !shouldShow);
+      });
+
+      const hasOverflow = matchingCards.length > PREVIEW_LIMIT;
+      if (showAllContainer) {
+        showAllContainer.hidden = !hasOverflow;
+      }
+
       toggleCertsBtn.setAttribute('aria-expanded', String(isExpanded));
       toggleCertsBtn.classList.toggle('expanded', isExpanded);
 
       if (btnText) {
-        btnText.textContent = isExpanded ? 'Show less' : `Show all ${totalCerts} certifications`;
+        btnText.textContent = isExpanded ? 'Show less' : `Show all ${matchingCards.length} certifications`;
       }
       if (btnIcon) {
         btnIcon.className = isExpanded ? 'bx bx-chevron-up btn-icon' : 'bx bx-chevron-down btn-icon';
       }
+    }
+
+    certFilterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeFilter = btn.dataset.filter || 'tech';
+        isExpanded = false;
+
+        certFilterBtns.forEach((tab) => {
+          const isSelected = tab === btn;
+          tab.classList.toggle('is-active', isSelected);
+          tab.setAttribute('aria-selected', String(isSelected));
+        });
+
+        renderCertifications();
+      });
     });
+
+    toggleCertsBtn.addEventListener('click', () => {
+      isExpanded = !isExpanded;
+      renderCertifications();
+    });
+
+    renderCertifications();
   }
 });
